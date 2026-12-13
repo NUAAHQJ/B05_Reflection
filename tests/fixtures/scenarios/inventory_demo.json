@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "scenario_id": "inventory-demo",
+  "entities": [
+    {"id": "notebook", "name": "Notebook"}
+  ],
+  "initial_state": {
+    "notebook": {"quantity": 12, "unit": "items"}
+  },
+  "events": [
+    {"step": 1, "entity_id": "notebook", "changes": {"quantity": 10}}
+  ]
+}

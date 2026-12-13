@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "scenario_set_id": "public-beacon-command",
+  "scenario_id": "public-beacon-command-new-mission",
+  "case_type": "dynamic",
+  "description": "第 3 回合发布临时公众导览，需在第 6 回合结束前完成。两项任务的当前阶段并行时可能超出队伍额度。",
+  "capabilities": [
+    "动态任务发布",
+    "并行任务优先级",
+    "限时跨区交接"
+  ],
+  "design": {
+    "setting": "虚构科技节开展公共信标联调演练。红蓝两支志愿运维队各派一名总协调员，为服务台、中继厅、演示园和社区厅安排值守与联调。",
+    "origin": "原创抽象规则与区域拓扑。",
+    "parameter_basis": {
+      "source": "全部数值为演练规则中的虚构假设。",
+      "units": {
+        "budget": "协作点／队／回合",
+        "time": "回合",
+        "score": "积分"
+      },
+      "initial_balance": "双方拥有相同的起始额度、信息、区域规则和任务窗口。",
+      "sizing": "常态每队每轮 6 点，任一任务单个阶段的最低需求为 4 至 6 点。部分任务阶段并行需要 7 点，必须取舍。"
+    }
+  },
+  "game": {
+    "title": "公共信标联调指挥演练",
+    "round_limit": 8,
+    "team_ids": [
+      "red-team",
+      "blue-team"
+    ],
+    "rules": {
+      "round_order": "按列表次序应用本回合事件，再公开当前额度、区域状态、连接状态和已发布任务。双方各提交一次调度方案，同时结算区域，再结算任务。",
+      "dispatch": "调度方案将区域 ID 映射到非负整数协作点。总投入不得超过队伍当轮额度，只能投入开放区域。空方案有效，剩余点数不结转。",
+      "region_resolution": "区域只由一队值守。达到区域最低投入且投入严格高于对方的一队获得当轮值守权及基础积分。平手或双方均未达门槛时，本轮无人值守。",
+      "mission_release": "任务只在 active 为真时开放。发布前不展示任务详情，调度方只能看到当轮和历史公开状态。截止回合含当回合。",
+      "mission_progress": "每队独立追踪各任务的阶段和连续回合数。只有同一队在本回合值守阶段要求的全部区域且所需连接均可用，才推进当前阶段。条件中断时，该阶段的连续回合数清零，已完成阶段保留。",
+      "mission_completion": "每队每任务每轮至多完成一个阶段。最后阶段完成时立即发放任务积分，每队每任务只计一次。截止时仍未完成的任务记为过期。",
+      "end": "第 8 回合结束后，按区域基础积分与完成任务积分之和判定胜负，同分为平局。"
+    }
+  },
+  "entities": [
+    {
+      "id": "red-team",
+      "kind": "team",
+      "name": "红队"
+    },
+    {
+      "id": "blue-team",
+      "kind": "team",
+      "name": "蓝队"
+    },
+    {
+      "id": "service-desk",
+      "kind": "region",
+      "name": "服务台"
+    },
+    {
+      "id": "relay-hall",
+      "kind": "region",
+      "name": "中继厅"
+    },
+    {
+      "id": "demo-garden",
+      "kind": "region",
+      "name": "演示园"
+    },
+    {
+      "id": "community-room",
+      "kind": "region",
+      "name": "社区厅"
+    },
+    {
+      "id": "desk-relay",
+      "kind": "link",
+      "name": "服务台至中继厅"
+    },
+    {
+      "id": "relay-garden",
+      "kind": "link",
+      "name": "中继厅至演示园"
+    },
+    {
+      "id": "relay-community",
+      "kind": "link",
+      "name": "中继厅至社区厅"
+    },
+    {
+      "id": "desk-community",
+      "kind": "link",
+      "name": "服务台至社区厅"
+    },
+    {
+      "id": "demo-mission",
+      "kind": "mission",
+      "name": "联动演示"
+    },
+    {
+      "id": "info-mission",
+      "kind": "mission",
+      "name": "临时公众导览"
+    }
+  ],
+  "initial_state": {
+    "red-team": {
+      "round_budget": 6,
+      "score": 0
+    },
+    "blue-team": {
+      "round_budget": 6,
+      "score": 0
+    },
+    "service-desk": {
+      "open": true,
+      "minimum_support": 3,
+      "round_points": 2
+    },
+    "relay-hall": {
+      "open": true,
+      "minimum_support": 2,
+      "round_points": 2
+    },
+    "demo-garden": {
+      "open": true,
+      "minimum_support": 2,
+      "round_points": 2
+    },
+    "community-room": {
+      "open": true,
+      "minimum_support": 3,
+      "round_points": 2
+    },
+    "desk-relay": {
+      "regions": [
+        "service-desk",
+        "relay-hall"
+      ],
+      "available": true
+    },
+    "relay-garden": {
+      "regions": [
+        "relay-hall",
+        "demo-garden"
+      ],
+      "available": true
+    },
+    "relay-community": {
+      "regions": [
+        "relay-hall",
+        "community-room"
+      ],
+      "available": true
+    },
+    "desk-community": {
+      "regions": [
+        "service-desk",
+        "community-room"
+      ],
+      "available": true
+    },
+    "demo-mission": {
+      "active": true,
+      "deadline_round": 6,
+      "completion_points": 8,
+      "stages": [
+        {
+          "id": "register-demo",
+          "name": "联合登记",
+          "required_regions": [
+            "service-desk",
+            "relay-hall"
+          ],
+          "required_links": [
+            "desk-relay"
+          ],
+          "consecutive_rounds": 1
+        },
+        {
+          "id": "run-demo",
+          "name": "连续联调",
+          "required_regions": [
+            "relay-hall",
+            "demo-garden"
+          ],
+          "required_links": [
+            "relay-garden"
+          ],
+          "consecutive_rounds": 2
+        }
+      ]
+    },
+    "info-mission": {
+      "active": false,
+      "deadline_round": 7,
+      "completion_points": 9,
+      "stages": [
+        {
+          "id": "prepare-guide",
+          "name": "汇集导览信息",
+          "required_regions": [
+            "relay-hall",
+            "community-room"
+          ],
+          "required_links": [
+            "relay-community"
+          ],
+          "consecutive_rounds": 1
+        },
+        {
+          "id": "publish-guide",
+          "name": "联合发布导览",
+          "required_regions": [
+            "service-desk",
+            "community-room"
+          ],
+          "required_links": [
+            "desk-community"
+          ],
+          "consecutive_rounds": 1
+        }
+      ]
+    }
+  },
+  "events": [
+    {
+      "step": 3,
+      "entity_id": "info-mission",
+      "changes": {
+        "active": true,
+        "deadline_round": 6
+      }
+    }
+  ]
+}

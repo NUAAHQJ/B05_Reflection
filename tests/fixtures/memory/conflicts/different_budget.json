@@ -1,0 +1,155 @@
+{
+  "fixture": "Same stalled outcome with a different budget.",
+  "cases": [
+    {
+      "file": "scene_0_0.json",
+      "scenario_id": "public-beacon-conflict-fixture",
+      "matches": [
+        {
+          "strategies": {
+            "red-team": "region-first",
+            "blue-team": "mission-first"
+          },
+          "rounds": [
+            {
+              "step": 1,
+              "events": [],
+              "budgets": {
+                "red-team": 6,
+                "blue-team": 6
+              },
+              "plans": {
+                "red-team": {
+                  "demo-garden": 2,
+                  "relay-hall": 2
+                },
+                "blue-team": {
+                  "service-desk": 3,
+                  "relay-hall": 3
+                }
+              },
+              "region_providers": {
+                "service-desk": "blue-team",
+                "relay-hall": "blue-team",
+                "demo-garden": "red-team",
+                "community-room": null
+              },
+              "mission_progress": {
+                "red-team": {
+                  "demo-mission": {
+                    "status": "active",
+                    "completed_stages": 0,
+                    "consecutive_rounds": 0,
+                    "completed_round": null
+                  },
+                  "info-mission": {
+                    "status": "unreleased",
+                    "completed_stages": 0,
+                    "consecutive_rounds": 0,
+                    "completed_round": null
+                  }
+                },
+                "blue-team": {
+                  "demo-mission": {
+                    "status": "active",
+                    "completed_stages": 1,
+                    "consecutive_rounds": 0,
+                    "completed_round": null
+                  },
+                  "info-mission": {
+                    "status": "unreleased",
+                    "completed_stages": 0,
+                    "consecutive_rounds": 0,
+                    "completed_round": null
+                  }
+                }
+              },
+              "round_scores": {
+                "red-team": {
+                  "region_points": 2,
+                  "mission_points": 0
+                },
+                "blue-team": {
+                  "region_points": 4,
+                  "mission_points": 0
+                }
+              },
+              "cumulative_scores": {
+                "red-team": 2,
+                "blue-team": 4
+              }
+            },
+            {
+              "step": 2,
+              "events": [],
+              "budgets": {
+                "red-team": 6,
+                "blue-team": 7
+              },
+              "plans": {
+                "red-team": {
+                  "demo-garden": 2,
+                  "relay-hall": 2
+                },
+                "blue-team": {
+                  "relay-hall": 3,
+                  "demo-garden": 3
+                }
+              },
+              "region_providers": {
+                "service-desk": null,
+                "relay-hall": "blue-team",
+                "demo-garden": "blue-team",
+                "community-room": null
+              },
+              "mission_progress": {
+                "red-team": {
+                  "demo-mission": {
+                    "status": "active",
+                    "completed_stages": 0,
+                    "consecutive_rounds": 0,
+                    "completed_round": null
+                  },
+                  "info-mission": {
+                    "status": "unreleased",
+                    "completed_stages": 0,
+                    "consecutive_rounds": 0,
+                    "completed_round": null
+                  }
+                },
+                "blue-team": {
+                  "demo-mission": {
+                    "status": "active",
+                    "completed_stages": 1,
+                    "consecutive_rounds": 0,
+                    "completed_round": null
+                  },
+                  "info-mission": {
+                    "status": "unreleased",
+                    "completed_stages": 0,
+                    "consecutive_rounds": 0,
+                    "completed_round": null
+                  }
+                }
+              },
+              "round_scores": {
+                "red-team": {
+                  "region_points": 0,
+                  "mission_points": 0
+                },
+                "blue-team": {
+                  "region_points": 4,
+                  "mission_points": 0
+                }
+              },
+              "cumulative_scores": {
+                "red-team": 2,
+                "blue-team": 8
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

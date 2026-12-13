@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "scenario_id": "inventory-relocation",
+  "entities": [
+    {"id": "folder", "name": "Folder"},
+    {"id": "label", "name": "Label sheet"}
+  ],
+  "initial_state": {
+    "folder": {"quantity": 16, "unit": "items", "shelf": "A1"},
+    "label": {"quantity": 8, "unit": "sheets", "shelf": "A2"}
+  },
+  "events": [
+    {"step": 1, "entity_id": "folder", "changes": {"shelf": "B1"}},
+    {"step": 1, "entity_id": "label", "changes": {"shelf": "B2"}}
+  ]
+}

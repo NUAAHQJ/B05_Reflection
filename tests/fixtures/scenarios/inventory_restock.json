@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "scenario_id": "inventory-restock",
+  "entities": [
+    {"id": "marker", "name": "Whiteboard marker"}
+  ],
+  "initial_state": {
+    "marker": {"quantity": 4, "unit": "items"}
+  },
+  "events": [
+    {"step": 1, "entity_id": "marker", "changes": {"quantity": 24}}
+  ]
+}

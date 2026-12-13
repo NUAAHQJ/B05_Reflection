@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "scenario_id": "inventory-inspection",
+  "entities": [
+    {"id": "paper", "name": "Copy paper case"}
+  ],
+  "initial_state": {
+    "paper": {"quantity": 6, "unit": "reams", "status": "awaiting_inspection"}
+  },
+  "events": [
+    {"step": 1, "entity_id": "paper", "changes": {"status": "under_review"}},
+    {"step": 3, "entity_id": "paper", "changes": {"quantity": 5, "status": "available"}}
+  ]
+}
