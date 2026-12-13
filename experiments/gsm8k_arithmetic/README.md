@@ -32,3 +32,22 @@ python -B -X utf8 verify.py
 - settings.json 保存题库摘要、生成参数及提示词。模型为 deepseek-flash，温度 0.6，输出上限 256 Token。将题目接在 task 后作首轮输入，再将模型首答和 review 指令追加到同一对话中请求复查。参考答案仅用于离线评分。
 
 [官方 GSM8K 测试集](https://github.com/openai/grade-school-math/blob/master/grade_school_math/data/test.jsonl) 共 1,319 题。使用 20261213 到 20261216 四个种子，依次从剩余题号中抽取 30、200、200、200 题。前两批用于探索和开发，排除在上表之外。后两批作为 A、B，题号互不重复。
+
+## 从题库重新采集或从已有记录重建
+
+下载 [GSM8K test.jsonl](https://raw.githubusercontent.com/openai/grade-school-math/master/grade_school_math/data/test.jsonl)，保持原始字节。以下命令在本目录运行，请将示例路径换成自己的路径。
+
+~~~sh
+python -B -X utf8 experiment.py /path/to/test.jsonl /path/to/new.jsonl --collect /path/to/calls.jsonl
+~~~
+
+采集会请求输入 DeepSeek 密钥并产生费用。默认 400 题各请求首答和复查一次，共 800 次。使用相同调用日志可在中断后继续，每次新实验请另选日志路径。采集只运行本文的两阶段流程，历史上用于比较的其他实验分支不参与评分。随机生成无法保证相同分数。输出文件不得已存在。请勿提交本地密钥、原始调用日志或题库。
+
+已有日志时可完全离线重建，支持一个合并日志或多个分批日志。每条复查记录包含 id、stage（review）、model 和 raw。程序检查题库摘要、模型标识和样本完整性，拒绝重复复查记录。
+
+~~~sh
+python -B -X utf8 experiment.py /path/to/test.jsonl /path/to/rebuilt.jsonl --replay /path/to/calls.jsonl
+python -B -X utf8 -m unittest discover -s . -v
+~~~
+
+本次使用两批原始日志重建，结果与 fixtures.jsonl 逐字节一致。采集与断点续跑通过模拟请求测试。

@@ -31,6 +31,12 @@ def reproduce():
     expected_ids = [(b, i) for b, ids in zip('AB', samples()) for i in ids]
     if [(r['batch'], r['id']) for r in rows] != expected_ids:
         raise ValueError('Sample mismatch')
+    total = summarize(rows)
+    if (total['before'], total['after'], total['fixed'], total['lost']) != (367, 383, 17, 1):
+        raise ValueError('Frozen result mismatch')
+
+
+def summarize(rows):
     total = Counter()
     for batch in 'AB':
         stats = Counter()
@@ -53,8 +59,7 @@ def reproduce():
     tail = min(total['fixed'], total['lost'])
     p = min(1, 2 * sum(math.comb(n, j) for j in range(tail + 1)) / 2**n)
     print('Total', dict(total), 'McNemar p =', p)
-    if (total['before'], total['after'], total['fixed'], total['lost']) != (367,383,17,1):
-        raise ValueError('Frozen result mismatch')
+    return total
 
 
 if __name__ == '__main__':
